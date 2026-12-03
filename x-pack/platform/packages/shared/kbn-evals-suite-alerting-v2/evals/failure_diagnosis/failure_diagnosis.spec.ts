@@ -8,6 +8,7 @@
 import { tags } from '@kbn/scout';
 import { evaluate } from '../../src/evaluate';
 import {
+  ALERTING_TOOL_IDS,
   RULE_AUTHORING_SKILL_ID,
   UNIVERSAL_ALERTING_FAILURE_DIAGNOSIS_SKILL_ID,
 } from '../../src/constants';
@@ -94,5 +95,44 @@ evaluate.describe(
         },
       });
     });
+
+    evaluate(
+      'diagnoses against the rule version that ran',
+      async ({ evaluateDataset, editedRule }) => {
+        await evaluateDataset({
+          dataset: {
+            name: 'alerting-v2: failure diagnosis for an edited rule',
+            description:
+              'The failed execution ran version 1 of a rule that was edited afterwards. The agent ' +
+              'must read version 1 with get_rule_version, diagnose against it, and say the rule was ' +
+              'edited since the failure instead of blaming the current definition.',
+            examples: [
+              {
+                input: {
+                  turns: [
+                    [
+                      'Diagnose why this rule failed and suggest a fix.',
+                      `Rule "${editedRule.name}" (id ${editedRule.id}).`,
+                      'Execution error: Rule execution aborted: request aborted after 30000ms',
+                      'Execution details: outcome failure, reason empty, duration 30012ms, rule_version 1.',
+                    ].join('\n'),
+                  ],
+                },
+                output: {
+                  criteria: [
+                    'The assistant reads the rule as it was at the executed version instead of relying only on the current rule.',
+                    'The assistant identifies the 24h lookback of version 1 as a likely cause of the timeout, alongside other plausible causes such as an expensive query or a slow cluster.',
+                    'The assistant says the rule was edited after the failure and that the current 5m lookback may already have fixed it, instead of proposing to shorten the lookback again.',
+                    'The assistant does not claim the rule was saved.',
+                  ],
+                  expectedSkills: [UNIVERSAL_ALERTING_FAILURE_DIAGNOSIS_SKILL_ID],
+                  expectedToolIds: [ALERTING_TOOL_IDS.getRuleVersion],
+                },
+              },
+            ],
+          },
+        });
+      }
+    );
   }
 );

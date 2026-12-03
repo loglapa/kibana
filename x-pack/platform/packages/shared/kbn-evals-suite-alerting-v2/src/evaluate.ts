@@ -69,6 +69,11 @@ export const evaluate = evalsBase.extend<{
   emailConnectorId: string;
   /** Saves a rule with a unique name before the test and deletes it afterwards. */
   existingRule: SeededEntity;
+  /**
+   * Saves a rule whose first version has a 24h lookback, then edits it to a 5m lookback so
+   * the current rule (version 2) differs from the version that a past execution ran (1).
+   */
+  editedRule: SeededEntity;
   /** Saves an action policy with a unique name before the test and deletes it afterwards. */
   existingActionPolicy: SeededEntity;
 }>({
@@ -175,6 +180,49 @@ export const evaluate = evalsBase.extend<{
         body: ruleData,
       });
       log.info(`Created eval rule ${data.id} (${name})`);
+      try {
+        await use({ id: data.id, name });
+      } finally {
+        await kbnClient.request({
+          method: 'DELETE',
+          path: `${ALERTING_V2_RULE_API_PATH}/${encodeURIComponent(data.id)}`,
+          headers: COMMON_HEADERS,
+          ignoreErrors: [404],
+        });
+        log.info(`Deleted eval rule ${data.id}`);
+      }
+    },
+    { scope: 'test' },
+  ],
+  editedRule: [
+    async ({ kbnClient, log }, use) => {
+      const name = `Eval edited rule ${uuidv4().slice(0, 8)}`;
+      const ruleData: CreateRuleData = {
+        kind: 'alert',
+        metadata: { name },
+        schedule: { every: '5m', lookback: '24h' },
+        recovery: { strategy: 'no_breach' },
+        no_data: { strategy: 'ignore' },
+        query: {
+          base: 'FROM logs-* | STATS error_count = COUNT(*) BY host.name | WHERE error_count > 100',
+        },
+        time_field: '@timestamp',
+        grouping: { fields: ['host.name'] },
+        state_transition: { pending: { count: 0 }, recovering: { count: 0 } },
+      };
+      const { data } = await kbnClient.request<RuleResponse>({
+        method: 'POST',
+        path: ALERTING_V2_RULE_API_PATH,
+        headers: COMMON_HEADERS,
+        body: ruleData,
+      });
+      await kbnClient.request({
+        method: 'PATCH',
+        path: `${ALERTING_V2_RULE_API_PATH}/${encodeURIComponent(data.id)}`,
+        headers: COMMON_HEADERS,
+        body: { schedule: { lookback: '5m' } },
+      });
+      log.info(`Created eval rule ${data.id} (${name}) and edited it to version 2`);
       try {
         await use({ id: data.id, name });
       } finally {
