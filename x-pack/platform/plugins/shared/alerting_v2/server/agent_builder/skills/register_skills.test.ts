@@ -81,7 +81,6 @@ describe('registerSkills', () => {
       getWorkflowClient: jest.fn(() => ({ getWorkflow: jest.fn() })),
       getAvailableConnectors: jest.fn(),
       getRulesClient: jest.fn(),
-      getRuleChangesHistoryClient: jest.fn(),
       getActionPolicyClient: jest.fn(),
       getPrivilegeChecker: jest.fn(),
       availability: {

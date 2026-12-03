@@ -14,7 +14,6 @@ import {
 } from '@kbn/alerting-v2-constants';
 import type { AttachActionPolicyToolDeps } from '../tools/attach_action_policy';
 import type { AttachRuleToolDeps } from '../tools/attach_rule';
-import type { GetRuleVersionToolDeps } from '../tools/get_rule_version';
 import type { LinkRuleAndActionPolicyToolDeps } from '../tools/link_rule_and_action_policy';
 import type { ManageActionPolicyToolDeps } from '../tools/manage_action_policy';
 import type { ManageRuleToolDeps } from '../tools/manage_rule';
@@ -25,7 +24,6 @@ import { createUniversalAlertingFailureDiagnosisSkill } from './universal_alerti
 
 export type RegisterSkillsDeps = ManageRuleToolDeps &
   AttachRuleToolDeps &
-  GetRuleVersionToolDeps &
   ManageActionPolicyToolDeps &
   AttachActionPolicyToolDeps &
   LinkRuleAndActionPolicyToolDeps & {
