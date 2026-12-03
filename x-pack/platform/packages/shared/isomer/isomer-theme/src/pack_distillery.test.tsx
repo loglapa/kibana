@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import type { Composition, StyleHandle as SdkStyleHandle } from '@elastic/isomer-sdk';
+import type { Composition } from '@elastic/isomer-sdk';
 import { definePrimitive, definePrimitivePack } from '@elastic/isomer-sdk';
 import { md } from '@elastic/isomer-sdk/markdown';
 import { createDistillateStyleAdapter } from '@elastic/isomer-sdk/html';
@@ -26,7 +26,7 @@ const noteStyles = isomerDistillery.createStyleModule('testNote', ({ css, tokens
   `,
 }));
 
-const root = noteStyles.handles.root as unknown as SdkStyleHandle;
+const { root } = noteStyles.handles;
 
 const renderStyles = (scheme?: 'light' | 'dark') => {
   const collector = adapter.createCollector({});

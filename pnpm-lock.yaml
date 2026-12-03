@@ -426,11 +426,11 @@ importers:
         specifier: 1.1.2
         version: 1.1.2
       '@elastic/isomer-runtime':
-        specifier: 0.4.1-main.20261125004452.g43e8690
-        version: 0.4.1-main.20261125004452.g43e8690(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)
+        specifier: 0.4.1-main.20261203184836.g2ea7610
+        version: 0.4.1-main.20261203184836.g2ea7610(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)
       '@elastic/isomer-sdk':
-        specifier: 0.4.1-main.20261125004452.g43e8690
-        version: 0.4.1-main.20261125004452.g43e8690(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)
+        specifier: 0.4.1-main.20261203184836.g2ea7610
+        version: 0.4.1-main.20261203184836.g2ea7610(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)
       '@elastic/kibana-d3-color':
         specifier: 2.0.1
         version: 2.0.1
@@ -11383,16 +11383,16 @@ packages:
   '@elastic/filesaver@1.1.2':
     resolution: {integrity: sha512-YZbSufYFBhAj+S2cJgiKALoxIJevqXN2MSr6Yqr42rJdaPuM31cj6pUDwflkql1oDjupqD9la+MfxPFjXI1JFQ==}
 
-  '@elastic/isomer-runtime@0.4.1-main.20261125004452.g43e8690':
-    resolution: {integrity: sha512-lHUL2kRJfImW6MfiUBK8AR4/sY90p4ZofhCTZjdzJWvOTp86uixF8CKiiROSQz8s0VXepLNljC/+cJMcY/NuIw==}
+  '@elastic/isomer-runtime@0.4.1-main.20261203184836.g2ea7610':
+    resolution: {integrity: sha512-++PLADaVBOLS6UBpzQ+LjHi7GOVERNj7AppcvCRize5+iTcM10Qdyug2O/J3eYVHszqyzYedut20JPK99qjvGA==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       react: '>=18 <20'
       react-dom: '>=18 <20'
       zod: 4.6.5
 
-  '@elastic/isomer-sdk@0.4.1-main.20261125004452.g43e8690':
-    resolution: {integrity: sha512-Jw7mxlJU62oqFp/wbEBuJjE72fiO360aR7CAY+G+eBite7aem56goF4Bzvdyhr1vtBNNeZfSSv6iW7UCgz7B5A==}
+  '@elastic/isomer-sdk@0.4.1-main.20261203184836.g2ea7610':
+    resolution: {integrity: sha512-KKM9qGAypcnYYIXdiVxCksp9ugrY/hRLSHDUx9eNw+D5PhUsuTOi3jBlULaITHlN9yAUWddusa0nN7qb17CqpQ==}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       react: '>=18 <20'
@@ -27218,16 +27218,16 @@ snapshots:
 
   '@elastic/filesaver@1.1.2': {}
 
-  '@elastic/isomer-runtime@0.4.1-main.20261125004452.g43e8690(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)':
+  '@elastic/isomer-runtime@0.4.1-main.20261203184836.g2ea7610(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)':
     dependencies:
-      '@elastic/isomer-sdk': 0.4.1-main.20261125004452.g43e8690(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)
+      '@elastic/isomer-sdk': 0.4.1-main.20261203184836.g2ea7610(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
       zod: 4.6.5
     transitivePeerDependencies:
       - supports-color
 
-  '@elastic/isomer-sdk@0.4.1-main.20261125004452.g43e8690(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)':
+  '@elastic/isomer-sdk@0.4.1-main.20261203184836.g2ea7610(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(supports-color@10.2.2)(zod@4.6.5)':
     dependencies:
       acorn: 8.18.0
       mdast-util-from-markdown: 2.0.3(supports-color@10.2.2)
