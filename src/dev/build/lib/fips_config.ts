@@ -8,7 +8,7 @@
  */
 
 export const FIPS_BASE_IMAGE =
-  'docker.elastic.co/wolfi/chainguard-base-fips:latest@sha256:8694b5378bf6acbe301ac33ceba80d9931ed64465d11d1df97f04901aef2b6eb';
+  'docker.elastic.co/wolfi/chainguard-base-fips:latest@sha256:e024f07e86c9277112abd0bc86f688e96e4c36a6c7ddddf73deed8a850f86586';
 
 export const OPENSSL_FIPS_VERSION = '3.1.2';
 export const OPENSSL_FIPS_SOURCE_URL = `https://github.com/openssl/openssl/releases/download/openssl-${OPENSSL_FIPS_VERSION}/openssl-${OPENSSL_FIPS_VERSION}.tar.gz`;
